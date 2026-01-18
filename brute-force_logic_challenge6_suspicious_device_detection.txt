@@ -1,0 +1,18 @@
+#brute-force logic
+
+# def suspicious_device_detection(nums):
+#     ch_freq={}
+#     for i in nums:
+#         ch_freq[i]=ch_freq.get(i,0)+1
+#
+#     n=int(len(nums)/2)
+#
+#     for key,val in ch_freq.items():
+#         if val==n:
+#             return key
+#         return None
+#
+# nums=[2,1,2,5,3,2]
+# print("Array:",nums)
+# answer=suspicious_device_detection(nums)
+# print("Identifier:",answer)

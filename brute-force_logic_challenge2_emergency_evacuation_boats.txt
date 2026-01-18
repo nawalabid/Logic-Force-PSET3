@@ -1,0 +1,70 @@
+#brute-force logic
+
+# def emergency_evacuation_boats(N, Q, limit):
+#     w = [30, 50, 60, 40, 70, 80]
+#     priority = [1, 0, 1, 0, 0, 1]
+#
+    # evacuated = [False] * N
+    # boats = 0
+    #
+    # for i in range(N):
+    #     if evacuated[i]:
+    #         continue
+    #     paired = False
+    #     for j in range(i + 1, N):
+    #         if not evacuated[j] and w[i] + w[j] <= limit and not (priority[i] == 1 and priority[j] == 1):
+    #             evacuated[i] = True
+    #             evacuated[j] = True
+    #             boats += 1
+    #             paired = True
+    #             break
+    #     if not paired:
+    #         evacuated[i] = True
+    #         boats += 1
+    #
+    # print("Minimum boats:",boats)
+    #
+    # for q in range(Q):
+    #     if q == Q - 1:
+    #         query = "REMAINING"
+    #         B = 2
+    #     else:
+    #         query = "CANPAIR"
+    #         X = q % N
+    #         Y = (q + 1) % N
+    #
+    #     if query == "CANPAIR":
+    #         if w[X] + w[Y] <= limit and not (priority[X] == 1 and priority[Y] == 1):
+    #             print("Yes")
+    #         else:
+    #             print("No")
+    #     elif query == "REMAINING":
+    #         boats_used = 0
+    #         people_evacuated = 0
+    #         remaining = list(range(N))
+    #         remaining.sort(key=lambda i: w[i])
+    #         L = 0
+    #         R = N - 1
+    #
+    #         while L <= R and boats_used < B:
+    #             if priority[remaining[R]] == 1:
+    #                 people_evacuated += 1
+    #                 R -= 1
+    #             elif w[remaining[L]] + w[remaining[R]] <= limit and L != R and priority[remaining[L]] == 0:
+    #                 people_evacuated += 2
+    #                 L += 1
+    #                 R -= 1
+    #             else:
+    #                 people_evacuated += 1
+    #                 R -= 1
+    #             boats_used += 1
+    #
+    #         print(f"Remaining {B}: {N - people_evacuated} people can not be evacuated")
+#
+# N = 6
+# Q = 3
+# limit = 100
+# print("Number of people:", N)
+# print("Number of queries:", Q)
+# print("Limit (maximum total weight per boat):", limit)
+# emergency_evacuation_boats(N, Q, limit)

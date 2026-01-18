@@ -1,0 +1,55 @@
+#brute-force logic
+
+# def broadcast_network_feed(N, Q, K):
+#     subscriptions = [set() for _ in range(N+1)]
+#     messages = [[] for _ in range(N+1)]
+#     all_messages = []
+#
+#     message_id = 1
+#
+#     operations = [
+#         ("S", 1, 2), ("S", 1, 3),
+#         ("B", 2, 5), ("B", 3, 9),
+#         ("F", 1), ("U", 1, 2),
+#         ("B", 3, 6), ("F", 1), ("F", 2)
+#     ]
+#
+#     for op in operations:
+#         if op[0] == "B":
+#             u, m = op[1], op[2]
+#             message = {"id": message_id, "sender": u, "value": m, "critical": (m % 3 == 0)}
+#             messages[u].append(message_id)
+#             if len(messages[u]) > K:
+#                 messages[u].pop(0)
+#             all_messages.append(message)
+#             message_id += 1
+#
+#         elif op[0] == "S":
+#             u, v = op[1], op[2]
+#             subscriptions[u].add(v)
+#
+#         elif op[0] == "U":
+#             u, v = op[1], op[2]
+#             subscriptions[u].discard(v)
+#
+#         elif op[0] == "F":
+#             u = op[1]
+#             list_feed=[]
+#             for msg in reversed(all_messages):
+#                 sender=msg["sender"]
+#                 if msg["id"] not in messages[sender]:
+#                     continue
+#                 if sender == u or sender in subscriptions[u]:
+#                     list_feed.append(msg)
+#                 if len(list_feed) == 10:
+#                     break
+#             if not list_feed:
+#                 print("EMPTY")
+#             else:
+#                 print(" ".join(str(m["id"]) for m in list_feed))
+#
+# N=3
+# Q=9
+# K=2
+# print(f"{N} {Q} {K}")
+# broadcast_network_feed(N, Q, K)

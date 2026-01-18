@@ -1,0 +1,26 @@
+#brute-force logic
+
+# def longest_mirrored_phrase(s):
+#     length_of_given_string=len(s)
+#     palindrome_maximum_length= 1
+#     index_start=0
+#
+#     for i in range(length_of_given_string):
+#         for j in range(i,length_of_given_string):
+#             longest_phrase=s[i:j+1]
+#
+#             if longest_phrase==longest_phrase[::-1]:
+#                 palindrome_current_length= j-i+1
+#                 if palindrome_current_length >palindrome_maximum_length:
+#                     palindrome_maximum_length=palindrome_current_length
+#                     index_start=i
+#
+#     return s[index_start:index_start+palindrome_maximum_length]
+#
+# s = input("Enter string: ")
+# if not (1 <= len(s) <= 10**5):
+#     print("String should be 1<=len(s)<=10**5 for this challenge")
+# else:
+#     answer = longest_mirrored_phrase(s)
+#     print("Longest Palindromic phrase is:", answer)
+#

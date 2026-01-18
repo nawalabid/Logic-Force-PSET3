@@ -1,0 +1,36 @@
+#brute-force logic
+
+# def smart_city_temperature_alerts(N,K,Q):
+#     temp=[73,74,75,71,69,72,76,73]
+#     print(temp)
+#     alert = [0] * N
+#
+#     for i in range(N):
+#         for j in range(i + 1, N):
+#             if temp[j] >= temp[i] + K or temp[j] <= temp[i] - K:
+#                 alert[i] = j
+#                 break
+#
+#     queries = [("NEXT", 3),("COUNT", 0, 7)]
+#
+#     for q in queries:
+#         if q[0] == "NEXT":
+#             X =q[1]
+#
+#             if alert[X] != 0 :
+#                 print(alert[X])
+#             else:
+#                 print("No Alert")
+#         elif q[0] == "COUNT":
+#             L, R =q[1],q[2]
+#             count = 0
+#             for i in range(L, R + 1):
+#                 if alert[i] != 0:
+#                     count += 1
+#             print(count)
+#
+# N=8
+# K=3
+# Q=2
+# print(f"{N} {K} {Q}")
+# smart_city_temperature_alerts(N,K,Q)
